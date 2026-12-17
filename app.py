@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, jsonify
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import sqlite3
 import os
 import re
@@ -43,10 +44,10 @@ def command():
     text = data['command'].lower()
 
     if "time" in text:
-        reply = "Current time is " + datetime.now().strftime("%I:%M %p")
+        reply = "Current time is " + datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M %p")
 
     elif "date" in text:
-        reply = "Today's date is " + datetime.now().strftime("%d %B %Y")
+        reply = "Today's date is " + datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %B %Y")
 
     elif "google" in text:
         reply = "Opening Google"
